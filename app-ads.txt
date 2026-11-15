@@ -7926,3 +7926,4 @@ yieldmo.com, 2719019867620450718, RESELLER
 zetaglobal.net, 546, RESELLER
 cas.ai, c70c8125-8ea4-43b7-8fad-962008d8c9df, DIRECT
 bigo.sg,1mq7949q19,DIRECT
+essentiads.com, 32d9f147, RESELLER
