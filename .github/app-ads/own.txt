@@ -1,0 +1,7 @@
+# Индивидуальные строки Kotzilla Games из кабинета CAS.
+# Где взять: https://platform.cas.ai/ → Applications → колонка APP-ADS → ❌ Missing.
+# Сюда — только строки, которых нет в общем файле cas.ai/app-ads.txt.
+# Сборщик build.py дописывает их в конец app-ads.txt; строки, которые уже есть в общем файле, пропускает.
+cas.ai, c70c8125-8ea4-43b7-8fad-962008d8c9df, DIRECT
+bigo.sg,1mq7949q19,DIRECT
+essentiads.com, 32d9f147, RESELLER

@@ -1,0 +1,43 @@
+name: Update app-ads.txt
+
+# Собирает app-ads.txt: общий файл CAS (cas.ai/app-ads.txt) + наши строки из .github/app-ads/own.txt.
+# Коммитит, только если файл изменился. Если CAS отдал битый файл, запуск падает и GitHub шлёт письмо.
+
+on:
+  schedule:
+    - cron: "17 3,15 * * *" # дважды в сутки, 07:17 и 19:17 по Батуми
+  workflow_dispatch: # запуск вручную: Actions → Update app-ads.txt → Run workflow
+  push:
+    branches: [main]
+    paths:
+      - ".github/app-ads/**"
+      - ".github/workflows/update-app-ads.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-app-ads
+  cancel-in-progress: false
+
+jobs:
+  update-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Build app-ads.txt
+        run: python3 .github/app-ads/build.py
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app-ads.txt
+          if git diff --cached --quiet; then
+            echo "app-ads.txt не изменился"
+          else
+            git commit -m "chore: app-ads.txt — обновление от CAS"
+            git push
+          fi
